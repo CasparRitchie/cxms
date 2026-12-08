@@ -1,0 +1,18 @@
+<section class="minesweeper" id="minesweeper" aria-label="Minesweeper">
+  <div class="ms-heading"><div><span class="ms-kicker">THE CLASSICS</span><h1>Minesweeper</h1><p>Clear the squares. Trust the numbers. Watch your step.</p></div><span class="ms-save" id="ms-save">Saved on this device</span></div>
+  <details class="ms-settings" id="ms-settings" open>
+    <summary>Game setup</summary>
+    <form id="ms-form">
+      <label class="ms-preset">Difficulty<select id="ms-preset"><option value="beginner">Beginner · 9 × 9 · 10 mines</option><option value="intermediate">Intermediate · 16 × 16 · 40 mines</option><option value="expert">Expert · 30 × 16 · 99 mines</option><option value="custom">Custom</option></select></label>
+      <div class="ms-fields"><label>Rows<input id="ms-rows" type="number" min="9" max="30" step="1" value="9" required inputmode="numeric"></label><label>Columns<input id="ms-cols" type="number" min="9" max="30" step="1" value="9" required inputmode="numeric"></label><label>Mines<input id="ms-mines" type="number" min="1" max="72" step="1" value="10" required inputmode="numeric"></label></div>
+      <p class="ms-config-note" id="ms-config-note">81 squares · 10 mines. Your first square and its neighbours are always safe.</p>
+      <div class="ms-actions"><button class="ms-primary" type="submit">Start game</button><button id="ms-continue" type="button" hidden>Continue current game</button></div>
+    </form>
+  </details>
+  <div class="ms-toolbar" id="ms-toolbar" hidden><button type="button" id="ms-new">New game</button><button type="button" id="ms-flag-mode" aria-pressed="false">Flag mode: off</button><span class="ms-counter"><span id="ms-remaining">10</span> mines left</span><span class="ms-clock" id="ms-clock" aria-label="Active playing time">0:00</span></div>
+  <p class="ms-status" id="ms-status" role="status" aria-live="polite">Choose a difficulty or customise the board, then press Start game.</p>
+  <div class="ms-scroll" id="ms-scroll" hidden tabindex="0" aria-label="Minesweeper board, scroll to see more squares"><div class="ms-grid" id="ms-grid" role="grid" aria-label="Minefield"></div></div>
+  <div class="ms-summary" id="ms-summary" hidden></div>
+  <details class="ms-help"><summary>How to play</summary><p>Reveal every square without a mine to win. Each number counts mines in the eight surrounding squares. Empty areas open automatically. Your first reveal and its neighbours are safe, but some boards will still require a guess.</p><p><strong>Mouse:</strong> click to reveal; right-click to place or remove a flag. Click or double-click a revealed number to open its neighbours when you have placed the matching number of flags. Incorrect flags can still lead to a mine.</p><p><strong>Phone:</strong> turn Flag mode on to place flags, then off to reveal. You can also press and hold an unopened square to flag it. Large boards scroll so the squares stay easy to read.</p><p><strong>Keyboard:</strong> use arrow keys to move, Enter or Space to reveal, and F to flag. Progress and playing time save in this browser. The timer pauses while setup is open, when switching games, or while the browser tab is hidden.</p></details>
+  <noscript><p>Enable JavaScript to play Minesweeper.</p></noscript>
+</section>

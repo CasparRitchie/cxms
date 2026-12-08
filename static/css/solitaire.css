@@ -1,0 +1,106 @@
+.solitaire { max-width: 1000px; margin: 28px auto; }
+.sol-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
+.sol-kicker { color: #b7a0f7; font-size: .72rem; font-weight: 700; letter-spacing: .16em; }
+.sol-heading h1 { font-size: clamp(2rem, 5vw, 3rem); color: #fff; margin: 6px 0; }
+.sol-heading p, .sol-help p { color: var(--cxms-muted); line-height: 1.6; margin: 0; }
+.sol-save { color: #86efac; font-size: .8rem; }
+.sol-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sol-toolbar button, .sol-settings summary { font: inherit; color: var(--cxms-text); border: 1px solid #394154; background: #192133; border-radius: 10px; padding: 10px 15px; cursor: pointer; min-height: 44px; }
+.sol-toolbar #sol-new { background: var(--cxms-purple); border-color: var(--cxms-purple); color: white; }
+.sol-toolbar #sol-finish:not(:disabled) { background: #15803d; color: white; }
+.sol-toolbar button:disabled { opacity: .4; cursor: default; }
+.sol-toolbar button:hover:not(:disabled) { filter: brightness(1.18); }
+.sol-moves { margin-left: auto; font-size: .85rem; color: var(--cxms-muted); }
+.sol-settings { position: relative; }
+.sol-settings[open] { z-index: 20; }
+.sol-settings label, .sol-settings p { display: block; position: absolute; right: 0; width: 250px; margin: 0; background: #192133; padding: 16px; box-shadow: var(--cxms-shadow); }
+.sol-settings label { top: 50px; border-radius: 12px 12px 0 0; }
+.sol-settings p { top: 110px; border-radius: 0 0 12px 12px; font-size: .8rem; color: var(--cxms-muted); line-height: 1.5; }
+.sol-settings select { margin-left: 10px; padding: 6px; background: #0b0f19; color: white; border: 1px solid #596175; border-radius: 6px; }
+.sol-status { color: #c4cbd7; font-size: .85rem; min-height: 2.5em; margin: 18px 0 8px; line-height: 1.5; }
+.sol-board { --card-ratio: .705; --step: clamp(23px, 3.8vw, 35px); padding: 24px; background: linear-gradient(145deg, #162638, #122e2b); border: 1px solid #344655; border-radius: 18px; box-shadow: var(--cxms-shadow); }
+.sol-top, .sol-columns { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(5px, 1.6vw, 18px); }
+.sol-top { margin-bottom: 30px; align-items: start; }
+.sol-waste { position: relative; grid-column: 2 / 4; width: calc((100% - var(--gap, 8px)) / 2); aspect-ratio: var(--card-ratio); }
+.sol-waste .sol-card { width: 100%; }
+.sol-slot { position: relative; aspect-ratio: var(--card-ratio); min-width: 0; }
+.sol-columns .sol-slot { margin-bottom: calc(var(--rows) * var(--step)); }
+.sol-columns { align-items: start; }
+.sol-card, .sol-empty, .sol-stock { width: 100%; aspect-ratio: var(--card-ratio); border-radius: clamp(4px, .7vw, 9px); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; padding: 0; cursor: pointer; }
+.sol-empty, .sol-stock { border: 1px dashed #6d8490; background: rgba(0,0,0,.1); color: #8fa3b3; font-size: clamp(18px, 3vw, 34px); }
+.sol-card { position: absolute; top: 0; left: 0; background: #fff; border: 1px solid #cbd0d5; box-shadow: 0 2px 3px #0003; text-align: left; }
+.sol-columns .sol-card { top: calc(var(--row) * var(--step)); }
+.sol-card.red { color: #b30924; }
+.sol-card.black { color: #090b10; }
+.sol-back { background: #334a77; border: 3px solid #fff; box-shadow: inset 0 0 0 1px #526b98, 0 2px 3px #0003; }
+.sol-card:disabled { opacity: 1; cursor: default; }
+.sol-corner { position: absolute; top: 5%; left: 7%; font-size: clamp(13px, 2.15vw, 23px); font-weight: 700; letter-spacing: -.07em; }
+.sol-bottom { top: auto; left: auto; right: 7%; bottom: 5%; transform: rotate(180deg); }
+.sol-pip { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: clamp(21px, 4vw, 49px); }
+.sol-card.is-selected { outline: 3px solid #b797ff; outline-offset: -2px; background: #f0e9ff; }
+.solitaire :focus-visible { outline: 3px solid #c0a3ff; outline-offset: 3px; }
+.sol-help { margin-top: 20px; font-size: .9rem; }
+.sol-help summary { cursor: pointer; padding: 12px 0; color: #d3c4f7; }
+.sol-help p { margin-bottom: 12px; max-width: 76ch; }
+@media (max-width: 600px) {
+  .solitaire { margin: 18px auto; }
+  .sol-heading { margin-bottom: 16px; align-items: start; }
+  .sol-heading p { font-size: .85rem; }
+  .sol-save { max-width: 90px; line-height: 1.5; text-align: right; }
+  .sol-board { padding: 10px 6px; border-radius: 12px; }
+  .sol-top { margin-bottom: 22px; }
+  .sol-toolbar button, .sol-settings summary { padding: 10px; font-size: .8rem; }
+  .sol-moves { flex-basis: 100%; margin-top: 5px; }
+  .sol-bottom { display: none; }
+  .sol-corner { top: 3px; left: 3px; }
+  .sol-status { min-height: 3em; }
+}
+
+/* Compact controls and a viewport-aware playing surface. */
+.solitaire { max-width: 1000px; margin: 14px auto; }
+.sol-heading { margin-bottom: 12px; }
+.sol-heading h1 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin: 3px 0; }
+.sol-heading p { font-size: .85rem; }
+.sol-clock { font-variant-numeric: tabular-nums; color: #d9c9ff; font-weight: 700; margin-left: auto; }
+.sol-moves { margin-left: 4px; white-space: nowrap; }
+.sol-feedback { display: flex; align-items: center; gap: 8px; min-height: 48px; margin: 2px 0; }
+.sol-status { margin: 0; min-height: 0; flex: 1; font-size: .8rem; }
+.sol-board { width: 100%; max-width: 100%; margin: 0 auto; padding: var(--padding, 12px); }
+.sol-top, .sol-columns { gap: var(--gap, 8px); }
+.sol-top { margin-bottom: var(--row-gap, 16px); }
+.sol-card.is-dragging { visibility: hidden; }
+.sol-corner { top: 2px; left: 4px; font-size: var(--rank-size, 17px); line-height: 1; }
+.sol-bottom { top: auto; left: auto; right: 4px; bottom: 3px; }
+.sol-pip { font-size: var(--pip-size, 36px); }
+.sol-stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0 0; padding: 12px; border: 1px solid var(--cxms-panel-border); border-radius: 12px; background: var(--cxms-panel); }
+.sol-stats div { text-align: center; }
+.sol-stats dt { font-size: .72rem; color: var(--cxms-muted); }
+.sol-stats dd { font-size: 1.05rem; font-weight: 700; color: #e7dcff; margin: 5px 0 0; font-variant-numeric: tabular-nums; }
+.sol-no-scroll { overflow: hidden; }
+.solitaire.sol-expanded { position: fixed; inset: 0; z-index: 2100; width: 100%; max-width: none; margin: 0; padding: 12px max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: #0b0f19; overflow-y: auto; }
+.sol-expanded .sol-heading { display: none; }
+.sol-expanded .sol-stats, .sol-expanded .sol-help { max-width: 900px; margin-left: auto; margin-right: auto; }
+@media (max-height: 800px) {
+  .sol-kicker, .sol-heading p { display: none; }
+  .sol-heading { margin-bottom: 8px; }
+}
+@media (max-width: 600px) {
+  .sol-feedback { min-height: 60px; flex-wrap: wrap; padding: 5px 0; }
+  .sol-moves { flex-basis: auto; font-size: .75rem; margin-top: 0; }
+  .sol-clock { font-size: .9rem; }
+  .sol-toolbar { gap: 5px; }
+  .sol-toolbar button, .sol-settings summary { padding: 8px; min-height: 38px; }
+  .sol-stats { gap: 4px; padding: 10px 4px; }
+  .sol-stats dt { font-size: .65rem; }
+  .sol-stats dd { font-size: .9rem; }
+}
+
+/* Large, clear rank labels with text-only suits, including on iOS. */
+.sol-card { appearance: none; -webkit-appearance: none; user-select: none; -webkit-user-select: none; touch-action: manipulation; font-weight: 800; }
+.sol-corner { display: flex; justify-content: space-between; align-items: center; left: 2px; right: 2px; top: 2px; font-size: var(--rank-size, 18px); font-weight: 800; line-height: 1; letter-spacing: normal; font-variant-numeric: lining-nums tabular-nums; }
+.sol-rank { font-weight: 800; }
+.sol-suit { font-size: .85em; font-weight: 700; }
+.sol-bottom { top: auto; bottom: 3px; }
+.sol-pip { font-weight: 700; }
+.sol-waste .sol-corner { right: auto; flex-direction: column; gap: 1px; align-items: center; }
+.sol-waste .sol-bottom { right: 2px; left: auto; }

@@ -57,6 +57,18 @@ def games():
     return render_template("games.html")
 
 
+@app.route("/games/solitaire")
+@app.route("/games/solitaire/")
+def games_solitaire():
+    return render_template("solitaire.html")
+
+
+@app.route("/games/minesweeper")
+@app.route("/games/minesweeper/")
+def games_minesweeper():
+    return render_template("minesweeper.html")
+
+
 @app.route("/face-filters")
 @app.route("/face-filters/")
 def face_filters():

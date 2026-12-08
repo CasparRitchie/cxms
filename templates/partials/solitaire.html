@@ -1,0 +1,26 @@
+<section class="solitaire" id="solitaire" aria-label="Klondike Solitaire">
+  <div class="sol-heading">
+    <div><span class="sol-kicker">THE CLASSICS</span><h1>Solitaire</h1><p>A little focus. A little luck. Your next move.</p></div>
+    <span class="sol-save" id="sol-save">Saved on this device</span>
+  </div>
+  <div class="sol-toolbar">
+    <button type="button" id="sol-new">New game</button>
+    <button type="button" id="sol-undo" disabled>Undo</button>
+    <button type="button" id="sol-finish" disabled title="Reveal every hidden tableau card to enable Finish">Finish</button>
+    <details class="sol-settings"><summary>Settings</summary><label>Cards per draw <select id="sol-draw"><option value="3">3 cards</option><option value="1">1 card</option></select></label><p>Applies immediately. Unlimited passes through the deck.</p></details>
+    <button type="button" id="sol-expand" aria-pressed="false">Expand game</button>
+    <span class="sol-clock" id="sol-clock" aria-label="Active playing time">0:00</span>
+    <span class="sol-moves" id="sol-moves">0 moves</span>
+  </div>
+  <div class="sol-feedback"><p id="sol-status" class="sol-status" role="status" aria-live="polite">Tap a card, then its destination. Double-click or tap the same card again to send it to a foundation.</p></div>
+  <div class="sol-board" id="sol-board" aria-label="Playing area"></div>
+  <dl class="sol-stats" aria-label="Your Solitaire statistics">
+    <div><dt>Started</dt><dd id="sol-started">0</dd></div>
+    <div><dt>Completed</dt><dd id="sol-completed">0</dd></div>
+    <div><dt>Win rate</dt><dd id="sol-win-rate">0%</dd></div>
+    <div><dt>Average win</dt><dd id="sol-average">—</dd></div>
+    <div><dt>Best time</dt><dd id="sol-best">—</dd></div>
+  </dl>
+  <details class="sol-help"><summary>How to play</summary><p>Build the four foundations from Ace to King, by suit. In the seven columns, build down in alternating red and black. Move a King into an empty column. Tap a face-up card and then its destination, or drag with a mouse. Double-click a card, or tap it twice, to send it to a foundation. Press Escape or tap the board background to clear a selection. Only the top waste card can be played. Tap the deck to draw, or the empty deck to recycle.</p><p>Your game saves after each move in this browser. Once all hidden cards in the columns are revealed, Finish collects the remaining cards into completed foundations. Undo is available for your last 100 moves, including after a reload.</p><p>The clock starts on your first move and pauses when this game or browser tab is hidden. Statistics stay in this browser. Average and best times include wins timed from the first move; older saved deals are excluded from those times. Undo never resets the clock or counts a win twice. Random deals are not guaranteed to be solvable.</p></details>
+  <noscript><p>Enable JavaScript to play Solitaire.</p></noscript>
+</section>
