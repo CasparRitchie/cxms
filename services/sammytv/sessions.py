@@ -6,7 +6,7 @@ import secrets
 import time
 
 import jwt
-from flask import abort, g, make_response, redirect, render_template, request, url_for
+from flask import abort, g, jsonify, make_response, redirect, render_template, request, url_for
 
 from .auth import AUDIENCE, COOKIE_NAME, ISSUER, AccessDenied, current_viewer, require_parent
 from .repository import CatalogueRepository, CatalogueUnavailable
@@ -47,8 +47,11 @@ def check_csrf():
 
 def form_page(kind, message='', code='', **context):
     token = csrf()
-    response = make_response(render_template('sammytv/signin.html', kind=kind,
-        csrf_token=token, message=message, code=code, **context))
+    if request.path.startswith('/sammytv/api/'):
+        response = jsonify(error='signin_failed', message=message, csrf_token=token)
+    else:
+        response = make_response(render_template('sammytv/signin.html', kind=kind,
+            csrf_token=token, message=message, code=code, **context))
     response.set_cookie(CSRF_COOKIE, token, secure=True, httponly=True,
                         samesite='Strict', path='/sammytv', max_age=3600)
     return response
@@ -60,7 +63,8 @@ def issue_session(record, *, parent=False):
     token = jwt.encode(dict(sub=record['member_id'], family_id=record['family_id'],
         profile_id=record['profile_id'], session_version=record['session_version'],
         iss=ISSUER, aud=AUDIENCE, iat=now, exp=now + 86400), secret(), algorithm='HS256')
-    response = redirect(url_for('sammytv.admin') if parent else '/sammytv')
+    response = (jsonify(signed_in=True) if request.path.startswith('/sammytv/api/')
+                else redirect(url_for('sammytv.admin') if parent else '/sammytv'))
     response.set_cookie(COOKIE_NAME, token, secure=True, httponly=True,
                         samesite='Strict', path='/sammytv', max_age=86400)
     response.delete_cookie(COOKIE_NAME,path='/',secure=True,httponly=True,samesite='Strict')
@@ -68,6 +72,23 @@ def issue_session(record, *, parent=False):
 
 
 def register(blueprint):
+    @blueprint.get('/api/session')
+    def api_session():
+        # Also bootstraps signed CSRF protection for native URLSession clients.
+        # Do not expose a JWT, family selector, private Auth identity or credentials.
+        token = csrf()
+        try:
+            viewer = current_viewer(g.sammytv_repository)
+        except AccessDenied:
+            viewer = None
+        public = ({key: viewer[key] for key in ('profile_id', 'nickname', 'brand_name', 'role')}
+                  if viewer else None)
+        response = jsonify(viewer=public, csrf_token=token)
+        response.set_cookie(CSRF_COOKIE, token, secure=True, httponly=True,
+                            samesite='Strict', path='/sammytv', max_age=3600)
+        return response
+
+    @blueprint.post('/api/signin')
     @blueprint.route('/signin', methods=['GET', 'POST'])
     def signin():
         if request.method == 'GET':
@@ -174,10 +195,12 @@ def register(blueprint):
                                             hashlib.sha256(code.encode()).hexdigest())
         return form_page('devices', 'Use this code within ten minutes on the viewer device.', code)
 
+    @blueprint.post('/api/logout')
     @blueprint.post('/logout')
     def logout():
         check_csrf()
-        response = redirect(url_for('sammytv.signin'))
+        response = (jsonify(signed_out=True) if request.path.startswith('/sammytv/api/')
+                    else redirect(url_for('sammytv.signin')))
         response.delete_cookie(COOKIE_NAME, path='/sammytv', secure=True, httponly=True, samesite='Strict')
         response.delete_cookie(COOKIE_NAME, path='/', secure=True, httponly=True, samesite='Strict')
         return response

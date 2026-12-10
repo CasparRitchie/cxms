@@ -130,7 +130,17 @@
     act(() => flagMode ? E.flag(state, i) : state.cells[i].revealed ? E.chord(state, i) : E.reveal(state, i));
   });
   grid.addEventListener('dblclick', event => { const i = indexOf(event.target); if (i !== null) { event.preventDefault(); act(() => E.chord(state, i)); } });
-  grid.addEventListener('contextmenu', event => { const i = indexOf(event.target); if (i !== null) { event.preventDefault(); focusIndex = i; act(() => E.flag(state, i)); } });
+  grid.addEventListener('contextmenu', event => {
+    const i = indexOf(event.target); if (i === null) return;
+    event.preventDefault();
+    // Touch browsers may dispatch a context menu as well as our hold timer.
+    // Keep that gesture from toggling the same flag twice.
+    if (suppressClick && suppressClick.index === i && performance.now() < suppressClick.until) return;
+    const touch = !!press || event.pointerType === 'touch' || event.pointerType === 'pen';
+    cancelPress();
+    if (touch) suppressClick = {index: i, until: Infinity};
+    focusIndex = i; act(() => E.flag(state, i));
+  });
   function cancelPress() { if (press) clearTimeout(press.timer); press = null; }
   grid.addEventListener('pointerdown', event => {
     if (event.pointerType === 'mouse') return;

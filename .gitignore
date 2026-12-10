@@ -6,3 +6,8 @@ __pycache__/
 .env
 
 .venv/
+
+# Xcode personal state and generated build output
+ios/**/xcuserdata/
+ios/**/DerivedData/
+ios/**/build/

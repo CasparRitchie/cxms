@@ -3,6 +3,7 @@ import os
 from urllib.parse import urlencode
 
 from flask import Blueprint, abort, current_app, g, jsonify, redirect, render_template, request, url_for
+from werkzeug.exceptions import HTTPException
 
 from . import demo
 from .auth import AccessDenied, current_viewer, require_parent, uuid_string
@@ -34,13 +35,25 @@ def catalogue_access():
         if ((request.content_length or 0) > 16384 or
                 (request.content_length is None and request.environ.get('wsgi.input_terminated'))):
             abort(413)
-    if request.endpoint not in ('sammytv.signin', 'sammytv.pair', 'sammytv.child_register'):
+    if request.endpoint not in ('sammytv.signin', 'sammytv.pair', 'sammytv.child_register', 'sammytv.api_session'):
         try:
             g.sammytv_viewer = current_viewer(g.sammytv_repository)
         except AccessDenied as exc:
             if exc.status_code == 401 and request.method == 'GET' and not is_api():
                 return redirect(url_for('sammytv.signin'))
             raise
+
+
+@blueprint.errorhandler(HTTPException)
+def api_http_error(error):
+    if not is_api():
+        return error
+    messages = {400: 'This request could not be completed. Please try again.',
+                403: 'This action is unavailable for this account.',
+                404: 'This video or service is unavailable.',
+                413: 'This request is too large.',
+                429: 'Too many attempts. Please wait before trying again.'}
+    return jsonify(error='request_failed', message=messages.get(error.code, 'This request could not be completed.')), error.code
 
 
 @blueprint.errorhandler(AccessDenied)
@@ -173,7 +186,8 @@ def api_catalogue():
     offset = integer_arg('offset', 0, 0, 10000)
     rows = checked_videos(repository, viewer['family_id'], **filters, limit=limit + 1, offset=offset)
     return jsonify(videos=[viewer_video(row) for row in rows[:limit]],
-        categories=categories, has_more=len(rows) > limit, offset=offset, limit=limit)
+        categories=categories, has_more=len(rows) > limit, offset=offset, limit=limit,
+        thumbnails_enabled=os.getenv('SAMMYTV_YOUTUBE_THUMBNAILS_ENABLED', '1') == '1')
 
 
 @blueprint.get('/api/categories')

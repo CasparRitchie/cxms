@@ -1,0 +1,2 @@
+# Native app sources and local builds are not part of the Heroku web app.
+/ios/
