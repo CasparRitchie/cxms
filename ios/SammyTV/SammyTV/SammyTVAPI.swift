@@ -17,8 +17,8 @@ struct VideoCategory: Decodable, Identifiable, Sendable {
     let name: String
 }
 
-struct LibraryVideo: Decodable, Identifiable, Sendable {
-    struct Channel: Decodable, Sendable { let id: String; let name: String }
+struct LibraryVideo: Decodable, Identifiable, Hashable, Sendable {
+    struct Channel: Decodable, Hashable, Sendable { let id: String; let name: String }
     let id: String
     let title: String
     let description: String
